@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste: Homem Bom de Cama</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e11d48">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+
+<body>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(() => console.log('Service Worker Registered'))
+                .catch((err) => console.log('Service Worker Failed', err));
+        }
+    </script>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <main class="app-container">
+        <!-- Start Screen -->
+        <section id="start-screen" class="screen active">
+            <div class="content-card">
+                <h1 class="title">Teste <span class="highlight">Homem Bom de Cama</span></h1>
+                <p class="description">Descubra se você realmente sabe o que está fazendo. Responda com sinceridade.</p>
+                <div class="info-badges">
+                    <span class="badge">🔥 Relacionamento</span>
+                    <span class="badge">⏱️ 10 Perguntas</span>
+                    <span class="badge">🤫 Confidencial</span>
+                </div>
+                <button id="start-btn" class="btn primary-btn">Iniciar Teste</button>
+            </div>
+        </section>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="screen hidden">
+            <div class="quiz-header">
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <div class="question-count">
+                    Questão <span id="current-question-num">1</span>/<span id="total-questions">10</span>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <h2 id="question-text">Pergunta...</h2>
+                <div id="options-container" class="options-grid">
+                    <!-- Options will be injected here -->
+                </div>
+            </div>
+
+            <div class="quiz-footer">
+                <button id="next-btn" class="btn secondary-btn hidden">Próxima</button>
+            </div>
+        </section>
+
+        <!-- Result Screen -->
+        <section id="result-screen" class="screen hidden">
+            <div class="content-card result-card">
+                <div class="score-circle">
+                    <span id="final-score">0</span>
+                    <span class="total">/ 10</span>
+                </div>
+                <h2 id="result-title">Resultado</h2>
+                <p id="result-message">Mensagem do resultado.</p>
+
+                <div id="cta-container" class="cta-box hidden">
+                    <p class="cta-text">Gostou do teste? Adquira o nosso ebook e tenha acesso ao teste completo.</p>
+                    <button id="ebook-btn" class="btn primary-btn cta-btn">Adquirir Ebook</button>
+                </div>
+
+                <button id="restart-btn" class="btn secondary-btn">Refazer Teste</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

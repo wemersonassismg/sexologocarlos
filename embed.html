@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste: Homem Bom de Cama</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Using a slightly more intense palette for this theme */
+            --primary-color: #e11d48;
+            /* Red-600 */
+            --primary-dark: #be123c;
+            /* Red-700 */
+            --secondary-color: #db2777;
+            /* Pink-600 */
+            --accent-color: #7c3aed;
+            /* Violet-600 */
+            --background-dark: #0f172a;
+            --surface-dark: #1e293b;
+            --text-light: #f8fafc;
+            --text-dim: #94a3b8;
+            --success: #22c55e;
+            --error: #ef4444;
+            --gradient-main: linear-gradient(135deg, #e11d48 0%, #7c3aed 100%);
+            --glass-bg: rgba(30, 41, 59, 0.8);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+            --font-main: 'Outfit', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--background-dark);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Background Shapes */
+        .background-shapes .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.5;
+            animation: float 20s infinite alternate;
+        }
+
+        .shape-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--primary-color);
+            top: -100px;
+            left: -100px;
+        }
+
+        .shape-2 {
+            width: 300px;
+            height: 300px;
+            background: var(--secondary-color);
+            bottom: -50px;
+            right: -50px;
+            animation-delay: -5s;
+        }
+
+        .shape-3 {
+            width: 200px;
+            height: 200px;
+            background: var(--accent-color);
+            top: 40%;
+            left: 40%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(30px, 50px) rotate(20deg);
+            }
+        }
+
+        /* App Container */
+        .app-container {
+            width: 100%;
+            max-width: 600px;
+            padding: 20px;
+            perspective: 1000px;
+        }
+
+        .screen {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        .screen.hidden {
+            display: none;
+        }
+
+        /* Cards */
+        .content-card,
+        .question-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Typography */
+        .title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .highlight {
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .description {
+            color: var(--text-dim);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Badges */
+        .info-badges {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-size: 0.9rem;
+            border: 1px solid var(--glass-border);
+        }
+
+        /* Buttons */
+        .btn {
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 16px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: var(--font-main);
+        }
+
+        .primary-btn {
+            background: var(--gradient-main);
+            color: white;
+            box-shadow: 0 4px 15px rgba(225, 29, 72, 0.4);
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(225, 29, 72, 0.5);
+        }
+
+        .secondary-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            border: 1px solid var(--glass-border);
+        }
+
+        .secondary-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .hidden {
+            display: none;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Quiz Styles */
+        .quiz-header {
+            margin-bottom: 1rem;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--gradient-main);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .question-count {
+            text-align: right;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .question-card h2 {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            color: var(--text-light);
+            line-height: 1.4;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: 1fr 1fr;
+            /* Side by side for Yes/No */
+        }
+
+        .option-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            padding: 1.2rem;
+            border-radius: 16px;
+            color: var(--text-light);
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .option-btn:hover:not([disabled]) {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .option-btn.correct {
+            background: rgba(34, 197, 94, 0.2);
+            border-color: var(--success);
+            color: #4ade80;
+        }
+
+        .option-btn.wrong {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: var(--error);
+            color: #f87171;
+        }
+
+        /* Result Styles */
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 4px solid var(--primary-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 2rem;
+            box-shadow: 0 0 30px rgba(225, 29, 72, 0.2);
+        }
+
+        .score-circle span:first-child {
+            font-size: 3.5rem;
+            font-weight: 700;
+        }
+
+        .score-circle .total {
+            font-size: 1rem;
+            color: var(--text-dim);
+        }
+
+        #result-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        #result-message {
+            color: var(--text-dim);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .cta-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--accent-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            animation: fadeIn 0.5s ease-out 0.5s forwards;
+            opacity: 0;
+        }
+
+        .cta-text {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .cta-btn {
+            width: 100%;
+            background: var(--accent-color);
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+        }
+
+        .cta-btn:hover {
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.5);
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .title {
+                font-size: 2.2rem;
+            }
+
+            .content-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Stack on mobile if needed, but side-by-side is usually fine for Yes/No */
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <main class="app-container">
+        <!-- Start Screen -->
+        <section id="start-screen" class="screen active">
+            <div class="content-card">
+                <h1 class="title">Teste <span class="highlight">Homem Bom de Cama</span></h1>
+                <p class="description">Descubra se você realmente sabe o que está fazendo. Responda com sinceridade.</p>
+                <div class="info-badges">
+                    <span class="badge">🔥 Relacionamento</span>
+                    <span class="badge">⏱️ 10 Perguntas</span>
+                    <span class="badge">🤫 Confidencial</span>
+                </div>
+                <button id="start-btn" class="btn primary-btn">Iniciar Teste</button>
+            </div>
+        </section>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="screen hidden">
+            <div class="quiz-header">
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <div class="question-count">
+                    Questão <span id="current-question-num">1</span>/<span id="total-questions">10</span>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <h2 id="question-text">Pergunta...</h2>
+                <div id="options-container" class="options-grid">
+                    <!-- Options will be injected here -->
+                </div>
+            </div>
+
+            <div class="quiz-footer">
+                <button id="next-btn" class="btn secondary-btn hidden">Próxima</button>
+            </div>
+        </section>
+
+        <!-- Result Screen -->
+        <section id="result-screen" class="screen hidden">
+            <div class="content-card result-card">
+                <div class="score-circle">
+                    <span id="final-score">0</span>
+                    <span class="total">/ 10</span>
+                </div>
+                <h2 id="result-title">Resultado</h2>
+                <p id="result-message">Mensagem do resultado.</p>
+
+                <div id="cta-container" class="cta-box hidden">
+                    <p class="cta-text">Gostou do teste? Adquira o nosso ebook e tenha acesso ao teste completo.</p>
+                    <button id="ebook-btn" class="btn primary-btn cta-btn">Adquirir Ebook</button>
+                </div>
+
+                <button id="restart-btn" class="btn secondary-btn">Refazer Teste</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const questions = [
+            {
+                question: "Você acha que a penetração é a coisa mais importante no sexo para dar prazer as mulheres?",
+                options: ["SIM", "NÃO"],
+                correct: 1 // NÃO
+            },
+            {
+                question: "Você consegue ter controle da sua ejaculação?",
+                options: ["SIM", "NÃO"],
+                correct: 0 // SIM
+            },
+            {
+                question: "Você sabe onde fica localizado o clitóris no corpo da mulher?",
+                options: ["SIM", "NÃO"],
+                correct: 0 // SIM
+            },
+            {
+                question: "Você acha errado a mulher usar um vibrador durante o sexo?",
+                options: ["SIM", "NÃO"],
+                correct: 1 // NÃO
+            },
+            {
+                question: "Você tem o hábito de pular as preliminares e ir direto para a penetração?",
+                options: ["SIM", "NÃO"],
+                correct: 1 // NÃO
+            },
+            {
+                question: "Você gosta de experimentar coisas novas e diferentes durante o sexo?",
+                options: ["SIM", "NÃO"],
+                correct: 0 // SIM
+            },
+            {
+                question: "Quando a mulher não atinge o orgasmo você acha que o problema foi seu desempenho sexual?",
+                options: ["SIM", "NÃO"],
+                correct: 1 // NÃO
+            },
+            {
+                question: "Na maioria das vezes, durante o sexo, você procura fazer coisas que a mulher gosta para que ela também atinja o orgasmo?",
+                options: ["SIM", "NÃO"],
+                correct: 0 // SIM
+            },
+            {
+                question: "Você se automedica com Tadalafila, Viagra ou qualquer outro medicamento de para ereção por medo ou vergonha de decepcionar a mulher?",
+                options: ["SIM", "NÃO"],
+                correct: 1 // NÃO
+            },
+            {
+                question: "Durante o sexo, você fica tentando imitar a performance dos atores pornô?",
+                options: ["SIM", "NÃO"],
+                correct: 1 // NÃO
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        // DOM Elements
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const startBtn = document.getElementById('start-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const currentQuestionNum = document.getElementById('current-question-num');
+        const totalQuestions = document.getElementById('total-questions');
+        const progressBar = document.getElementById('progress-bar');
+        const finalScore = document.getElementById('final-score');
+        const resultTitle = document.getElementById('result-title');
+        const resultMessage = document.getElementById('result-message');
+
+        // Event Listeners
+        startBtn.addEventListener('click', startQuiz);
+        nextBtn.addEventListener('click', () => {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+        });
+        restartBtn.addEventListener('click', () => {
+            currentQuestionIndex = 0;
+            score = 0;
+            resultScreen.classList.add('hidden');
+            startScreen.classList.remove('hidden');
+        });
+
+        function startQuiz() {
+            startScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            totalQuestions.textContent = questions.length;
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const question = questions[currentQuestionIndex];
+            questionText.textContent = question.question;
+            currentQuestionNum.textContent = currentQuestionIndex + 1;
+
+            // Update progress bar
+            const progress = ((currentQuestionIndex) / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+
+            // Reset state
+            optionsContainer.innerHTML = '';
+            nextBtn.classList.add('hidden');
+
+            // Create options
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.textContent = option;
+                button.classList.add('option-btn');
+                button.addEventListener('click', () => selectAnswer(index, button));
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function selectAnswer(selectedIndex, selectedButton) {
+            const question = questions[currentQuestionIndex];
+            const buttons = optionsContainer.querySelectorAll('.option-btn');
+
+            // Disable all buttons
+            buttons.forEach(btn => btn.disabled = true);
+
+            if (selectedIndex === question.correct) {
+                selectedButton.classList.add('correct');
+                score++;
+            } else {
+                selectedButton.classList.add('wrong');
+                // Highlight correct answer
+                // Note: Since there are only 2 options, this is easy.
+                // If correct is 0, highlight button 0. If correct is 1, highlight button 1.
+                buttons[question.correct].classList.add('correct');
+            }
+
+            nextBtn.classList.remove('hidden');
+
+            // Update progress bar
+            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        function showResult() {
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+            finalScore.textContent = score;
+
+            // Logic based on the provided table
+            if (score === 0) {
+                resultTitle.textContent = "Atenção Urgente 🚨";
+                resultMessage.textContent = "Você teve 0 respostas apropriadas, isso significa que você deve dar uma atenção especial a sua vida sexual e principalmente buscar desenvolver de forma urgente as suas habilidades na cama.";
+            } else if (score >= 1 && score <= 4) {
+                resultTitle.textContent = "Precisa Melhorar ⚠️";
+                resultMessage.textContent = `Você teve ${score} respostas apropriadas, isso é muito pouco. Você precisa de forma urgente melhorar as suas habilidades na cama.`;
+            } else if (score >= 5 && score <= 7) {
+                resultTitle.textContent = "Bom, mas pode melhorar 👍";
+                resultMessage.textContent = `Você teve ${score} respostas apropriadas, o que é uma quantidade boa, mas ainda é necessário que você desenvolva mais as suas habilidades na cama.`;
+            } else if (score >= 8 && score <= 9) {
+                resultTitle.textContent = "Ótimo Desempenho 🌟";
+                resultMessage.textContent = `Você teve ${score} respostas apropriadas, o que é uma quantidade ótima, porém ainda existem alguns pontos que você pode melhorar no que diz respeito às suas habilidades na cama.`;
+            } else if (score === 10) {
+                resultTitle.textContent = "Excelente! 🏆";
+                resultMessage.textContent = `Você teve 10 respostas apropriadas. Parabéns, você tem ótimas habilidades na cama. Continue aprendendo novas habilidades para se tornar cada vez melhor.`;
+            }
+
+            // Show CTA
+            const ctaContainer = document.getElementById('cta-container');
+            ctaContainer.classList.remove('hidden');
+        }
+    </script>
+</body>
+
+</html>
